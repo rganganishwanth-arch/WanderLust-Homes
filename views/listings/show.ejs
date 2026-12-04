@@ -1,0 +1,214 @@
+<% layout("layouts/boilerPlate") %>
+    <div class="container listing-details mt-4">
+        <!-- Main Listing Section -->
+        <div class="row g-4 align-items-center">
+            <!-- Listing Image -->
+            <div class="col-lg-7">
+                <div class="listing-image-container">
+                    <img src="<%= listing.image.url %>" class="listing-main-image" alt="<%= listing.title %>">
+                    <p>
+                        <%= listing.image.url %>
+                    </p>
+                </div>
+            </div>
+            <!-- Listing Details -->
+            <div class="col-lg-5">
+                <p class="brand-name">WANDERLUST STAY</p>
+                <h1 class="listing-title">
+                    <%= listing.title %>
+                </h1>
+                <p class="listing-location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <%= listing.location %>, <%= listing.country %>
+                </p>
+                <h2 class="listing-price">
+                    &#8377;<%= listing.price.toLocaleString("en-IN") %>
+                        <small>/ night</small>
+                </h2>
+                <hr>
+                <h4>About this place</h4>
+                <p class="listing-description">
+                    <%= listing.description %>
+                </p>
+                <p class="listing-owner">
+                    <i class="fa-regular fa-user"></i>
+                    Listed by
+                    <b>
+                        <%= listing.owner ? listing.owner.username : "Unknown User" %>
+                    </b>
+                </p>
+                <!-- Edit and Delete Buttons -->
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a href="/listing" class="btn btn-outline-dark">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back to places
+                    </a>
+                    <% if (currUser && listing.owner && listing.owner._id.equals(currUser._id)) { %>
+                        <a href="/listing/<%= listing._id %>/edit" class="btn btn-primary">
+                            <i class="fa-solid fa-pen"></i>
+                            Edit</a>
+                        <form method="POST" action="/listing/<%= listing._id %>?_method=DELETE" class="mb-0">
+                            <button class="btn btn-danger"><i class="fa-solid fa-trash"></i>Delete</button>
+                        </form>
+                        <% } %>
+                </div>
+            </div>
+        </div>
+        <hr class="section-divider">
+        <!-- Add Review Section -->
+        <div class="row mt-4">
+            <div class="col-lg-8">
+                <% if (currUser) { %>
+                    <h3 class="section-title">
+                        Share your experience
+                    </h3>
+                    <p class="text-muted">
+                        Tell others about your stay.
+                    </p>
+                    <form method="POST" action="/listing/<%= listing._id %>/reviews">
+                        <!-- Professional Star Rating -->
+                        <div class="rating-section mb-4">
+                            <label class="rating-heading">
+                                How was your experience?
+                            </label>
+                            <div class="professional-rating">
+                                <input type="radio" name="review[rating]" id="rating-1" value="1" required>
+                                <label for="rating-1">
+                                    <i class="fa-solid fa-star"></i>
+                                </label>
+                                <input type="radio" name="review[rating]" id="rating-2" value="2">
+                                <label for="rating-2">
+                                    <i class="fa-solid fa-star"></i>
+                                </label>
+                                <input type="radio" name="review[rating]" id="rating-3" value="3">
+                                <label for="rating-3">
+                                    <i class="fa-solid fa-star"></i>
+                                </label>
+                                <input type="radio" name="review[rating]" id="rating-4" value="4">
+                                <label for="rating-4">
+                                    <i class="fa-solid fa-star"></i>
+                                </label>
+                                <input type="radio" name="review[rating]" id="rating-5" value="5">
+                                <label for="rating-5">
+                                    <i class="fa-solid fa-star"></i>
+                                </label>
+                            </div>
+                            <p class="rating-hint">
+                                Select your rating from 1 to 5 stars
+                            </p>
+                        </div>
+                        <!-- Comment -->
+                        <div class="mb-3">
+                            <label for="comment" class="form-label">
+                                Your Comment
+                            </label>
+                            <textarea name="review[comment]" id="comment" class="form-control" rows="4"
+                                placeholder="How was your experience?" required></textarea>
+
+                        </div>
+                        <button class="btn btn-dark">
+                            Submit Review
+                        </button>
+                    </form>
+                    <% } else { %>
+                        <h3 class="section-title">
+                            Share your experience
+                        </h3>
+                        <p>
+                            Please <a href="/login">login</a> to add a review.
+                        </p>
+                        <% } %>
+            </div>
+        </div>
+        <!-- Guest Reviews Section -->
+        <% if(listing.review.length>0){%>
+            <div class="mt-5">
+                <h3 class="section-title">
+                    Guest Reviews
+                </h3>
+                <div class="row g-3">
+                    <% for (let review of listing.review) { %>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="review-card">
+                                <p class="listing-owner">
+                                    <i class="fa-regular fa-user"></i>
+                                    Review by
+                                    <b>
+                                        <%= review.author ? review.author.username : "Unknown User" %>
+                                    </b>
+                                </p>
+                                <p>
+                                    <b>Comment:</b>
+                                    <%= review.comment %>
+                                </p>
+                                <p>
+                                    <b>Rating:</b>
+                                    <span class="review-stars">
+                                        <% for (let i=1; i <=5; i++) { %>
+                                            <span class="<%= i <= review.rating
+                                        ? 'active-star'
+                                        : 'inactive-star' %>">★</span>
+                                            <% } %>
+                                    </span>
+                                    <span class="rating-number">
+                                        (<%= review.rating %>/5)
+                                    </span>
+                                </p>
+                                <!-- Only Review Author Can Delete -->
+                                <% if (currUser && review.author && review.author._id.equals(currUser._id)) { %>
+                                    <form method="POST"
+                                        action="/listing/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+                                        <button class="btn btn-danger">Delete Review</button>
+                                    </form>
+                                    <% } %>
+                            </div>
+                        </div>
+                        <% } %>
+                </div>
+            </div>
+            <hr>
+            <%}%>
+                <div class="col-lg-7">
+                    <h3>Where You'll be</h3>
+                    <% const coordinates=listing.geometry?.coordinates; const
+                        hasValidCoordinates=Array.isArray(coordinates) && coordinates.length===2 &&
+                        coordinates.every(Number.isFinite) && coordinates[0]>= -180 &&
+                        coordinates[0] <= 180 && coordinates[1]>= -90 &&
+                            coordinates[1] <= 90; %>
+                                <% if (mapToken && hasValidCoordinates) { %>
+                                    <div id="map"></div>
+                                    <% } else if (!mapToken) { %>
+                                        <p class="text-muted">Map unavailable: configure a valid public Mapbox token.
+                                        </p>
+                                        <% } else { %>
+                                            <p class="text-muted">Map location is unavailable. Edit the listing and
+                                                check its location and country.</p>
+                                            <% } %>
+                </div>
+    </div>
+
+    <% if (mapToken && hasValidCoordinates) { %>
+        <script>
+            mapboxgl.accessToken = <% - JSON.stringify(mapToken) %>;
+
+            const coordinates = <% - JSON.stringify(coordinates) %>;
+
+            const map = new mapboxgl.Map({
+                container: "map",
+                style: "mapbox://styles/mapbox/streets-v12",
+                center: coordinates,
+                zoom: 9
+            });
+
+            const marker = new mapboxgl.Marker({ color: "red" })
+                .setLngLat(coordinates)
+                .setPopup(
+                    new mapboxgl.Popup({ offset: 25 })
+                        .setHTML(`
+                        <h6><%= listing.title %></h6>
+                        <p><%= listing.location %>, <%= listing.country %></p>
+                    `)
+                )
+                .addTo(map);
+        </script>
+        <% } %>

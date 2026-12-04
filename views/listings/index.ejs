@@ -1,0 +1,137 @@
+<% layout("layouts/boilerPlate") %>
+    <div class="container listing-page">
+        <div id="filters">
+            <a href="/listing" class="filter">
+                <i class="fa-solid fa-house"></i>
+                <p>All Stays</p>
+            </a>
+            <a href="/listing?category=Trending" class="filter">
+                <i class="fa-solid fa-fire"></i>
+                <p>Trending</p>
+            </a>
+            <a href="/listing?category=Exciting%20Experiences" class="filter">
+                <i class="fa-solid fa-bolt"></i>
+                <p>Exciting Experiences</p>
+            </a>
+            <a href="/listing?category=Magical" class="filter">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <p>Magical</p>
+            </a>
+            <a href="/listing?category=Top%20Rated%20Stays" class="filter">
+                <i class="fa-solid fa-star"></i>
+                <p>Top Rated Stays</p>
+            </a>
+            <a href="/listing?category=Favorites" class="filter">
+                <i class="fa-solid fa-heart"></i>
+                <p>Favorites</p>
+            </a>
+            <a href="/listing?category=Unique%20Adventures" class="filter">
+                <i class="fa-solid fa-meteor"></i>
+                <p>Unique Adventures</p>
+            </a>
+            <a href="/listing?category=Night%20Escapes" class="filter">
+                <i class="fa-solid fa-moon"></i>
+                <p>Night Escapes</p>
+            </a>
+            <a href="/listing?category=Nature%20Retreats" class="filter">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <p>Nature Retreats</p>
+            </a>
+            <a href="/listing?category=Luxury" class="filter">
+                <i class="fa-solid fa-champagne-glasses"></i>
+                <p>Luxury</p>
+            </a>
+            <a href="/listing?category=Home" class="filter">
+                <i class="fa-regular fa-house"></i>
+                <p>Home</p>
+            </a>
+            <a href="/listing?category=Destinations" class="filter">
+                <i class="fa-solid fa-camera-retro"></i>
+                <p>Destinations</p>
+            </a>
+            <a href="/listing?category=Premium" class="filter">
+                <i class="fa-solid fa-gem"></i>
+                <p>Premium</p>
+            </a>
+            <a href="/listing?category=Royal" class="filter">
+                <i class="fa-solid fa-crown"></i>
+                <p>Royal</p>
+            </a>
+            <a href="/listing?category=Wellness" class="filter">
+                <i class="fa-solid fa-spa"></i>
+                <p>Wellness</p>
+            </a>
+            <a href="/listing?category=Hot%20Tubs" class="filter">
+                <i class="fa-solid fa-hot-tub-person"></i>
+                <p>Hot Tubs</p>
+            </a>
+            <a href="/listing?category=Romantic" class="filter">
+                <i class="fa-solid fa-wine-glass"></i>
+                <p>Romantic</p>
+            </a>
+            <a href="/listing?category=Food%20Experiences" class="filter">
+                <i class="fa-solid fa-utensils"></i>
+                <p>Food Experiences</p>
+            </a>
+            <a href="/listing?category=Wildlife" class="filter">
+                <i class="fa-solid fa-binoculars"></i>
+                <p>Wildlife</p>
+            </a>
+            <a href="/listing?category=Sunny%20Escapes" class="filter">
+                <i class="fa-solid fa-sun"></i>
+                <p>Sunny Escapes</p>
+            </a>
+            <a href="/listing?category=Winter%20Fun" class="filter">
+                <i class="fa-solid fa-snowman"></i>
+                <p>Winter Fun</p>
+            </a>
+        </div>
+
+        <div class="listing-page-header">
+            <div>
+                <p class="listing-subtitle">EXPLORE THE WORLD</p>
+                <h2>Discover your next getaway</h2>
+                <p class="listing-heading-text">Find beautiful places to stay and create unforgettable memories.</p>
+            </div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 listing-grid">
+            <% for (let listing of allListings) { %>
+                <div class="col">
+                    <a href="/listing/<%= listing._id %>" class="listing-link">
+                        <div class="card listing-card">
+                            <div class="listing-image-wrapper">
+                                <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.title %>">
+                                <span class="listing-image-label ms-auto">♡</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <%= listing.title %>
+                                </h5>
+                                <p class="listing-location-text">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <%= listing.location %>, <%= listing.country %>
+                                </p>
+                                <div class="listing-card-bottom">
+                                    <p class="listing-price">
+                                        ₹<%= listing.price.toLocaleString("en-IN") %>
+                                            <small>/ night</small>
+                                    </p>
+                                    <span class="listing-view">
+                                        View Details
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <% } %>
+
+        </div>
+
+    </div>
