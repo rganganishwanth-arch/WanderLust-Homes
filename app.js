@@ -99,7 +99,7 @@ app.use((err, req, res, next) => {
     let { statusCode = 500, message = "Something went wrong" } = err;
     res.status(statusCode).render("error.ejs", { err: { message } });
 });
-
-app.listen(9080 ,()=>{
-    console.log("listining to port http://localhost:9080/listing");
+const PORT = process.env.PORT || 9080;
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
 });

@@ -189,9 +189,8 @@
 
     <% if (mapToken && hasValidCoordinates) { %>
         <script>
-            mapboxgl.accessToken = <% - JSON.stringify(mapToken) %>;
-
-            const coordinates = <% - JSON.stringify(coordinates) %>;
+            mapboxgl.accessToken = <%- JSON.stringify(mapToken) %>;
+            const coordinates = <%- JSON.stringify(coordinates) %>;
 
             const map = new mapboxgl.Map({
                 container: "map",
