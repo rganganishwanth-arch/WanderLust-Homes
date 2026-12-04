@@ -1,0 +1,59 @@
+<% layout("layouts/boilerPlate") %>
+<style>
+    .home-hero {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        border-radius: 18px;
+        margin-top: 20px;
+        background:
+            linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+            url("https://images.unsplash.com/photo-1510798831971-661eb04b3739")
+            center/cover no-repeat;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        font-weight: 700;
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+        margin: 20px 0 30px;
+    }
+
+    .explore-btn {
+        background: white;
+        color: black;
+        padding: 13px 32px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .explore-btn:hover {
+        background: black;
+        color: white;
+    }
+</style>
+
+<div class="container">
+    <section class="home-hero">
+        <div class="hero-content">
+            <h1>Find Your Perfect Stay</h1>
+
+            <p>
+                Discover beautiful places and create
+                unforgettable travel memories.
+            </p>
+
+            <a href="/listing" class="explore-btn">
+                Explore Listings →
+            </a>
+        </div>
+    </section>
+</div>
