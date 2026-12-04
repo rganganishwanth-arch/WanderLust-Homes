@@ -1,6 +1,6 @@
 
-<nav class="navbar navbar-expand-lg bg-body-light border-bottom sticky-top">
-    <div class="container-fluid">
+<nav class="navbar navbar-expand-lg sticky-top border-bottom">
+    <div class="container-fluid px-4">
 
         <!-- Logo -->
         <a class="navbar-brand" href="/listing">
@@ -16,40 +16,60 @@
 
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
 
-            <!-- Center Search Bar -->
+            <!-- Search -->
             <form class="d-flex mx-auto listing-search-form"
-                  action="/listing" method="GET" role="search">
+                action="/listing" method="GET" role="search">
 
                 <input class="form-control me-2"
                     type="search"
                     name="search"
-                    placeholder="Search"
+                    placeholder="Search destinations..."
                     aria-label="Search"
                     value="<%= typeof search !== 'undefined' ? search : '' %>">
 
                 <button class="btn btn-outline-dark" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
                     Search
                 </button>
             </form>
 
             <!-- Right Navigation -->
-            <div class="navbar-nav ms-auto align-items-center">
+            <div class="navbar-nav ms-auto align-items-center gap-2">
 
+                <a class="nav-link" href="/listing">
+                    <i class="fa-solid fa-compass"></i>
+                    Explore
+                </a>
+
+                <a class="nav-link" href="/listing/new">
+                    <i class="fa-solid fa-house"></i>
+                    Become a Host
+                </a>
+
+                <% if(!currUser) { %>
+                    <a class="nav-link" href="/signup">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Sign Up
+                    </a>
+
+                    <a class="nav-link" href="/login">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        Log In
+                    </a>
+                <% } %>
+
+                <% if(currUser) { %>
+                    <a class="nav-link" href="/logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Log Out
+                    </a>
+                <% } %>
+
+                <!-- Dark / Light Mode -->
                 <button id="themeToggle" class="theme-toggle"
                     type="button" aria-label="Switch to dark mode">
                     <i id="themeIcon" class="fa-solid fa-moon"></i>
                 </button>
-
-                <a class="nav-link" href="/listing/new">Become a Host</a>
-
-                <% if(!currUser) { %>
-                    <a class="nav-link" href="/signup">Sign-Up</a>
-                    <a class="nav-link" href="/login">Log-In</a>
-                <% } %>
-
-                <% if(currUser) { %>
-                    <a class="nav-link" href="/logout">Log-Out</a>
-                <% } %>
 
             </div>
         </div>
